@@ -1,0 +1,15 @@
+import { useRef, useState, type ReactNode } from "react";
+import type { IArtist, ITrack } from "./music.types";
+
+const SpotifyWrapper = ({ children }: { children: ReactNode }) => {
+   const [currentTrack, setCurrentTrack] = useState<ITrack | null>(null);
+   const [queue, setQueue] = useState<ITrack[]>([]);
+   const [user, setUser] = useState<IArtist>({} as IArtist);
+   const [volume, setVolume] = useState<number>(50);
+
+   const audioRef = useRef<HTMLAudioElement>(null);
+
+   return <div>{children}</div>;
+};
+
+export default SpotifyWrapper;
